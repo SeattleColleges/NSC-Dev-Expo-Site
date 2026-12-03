@@ -1,162 +1,130 @@
-import { View, Text, Pressable, StyleSheet } from "react-native";
-import { useState, useEffect } from "react";
-import HamburgerButton from "./HamburgerButton";
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import Feather from '@expo/vector-icons/Feather';
+import { Link, usePathname } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+
+import HamburgerButton from './HamburgerButton';
+import { colors, layout } from './programTheme';
+
+const pages = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About' },
+  { href: '/student', label: 'Students' },
+  { href: '/contact', label: 'Contact' },
+] as const;
+
+interface PageLinksProps {
+  mobile?: boolean;
+  closeMenu: () => void;
+}
+
+function PageLinks({ mobile = false, closeMenu }: PageLinksProps) {
+  const pathname = usePathname();
+  const [focused, setFocused] = useState<string>();
+  const [hovered, setHovered] = useState<string>();
+
+  return (
+    <View role="navigation" accessibilityLabel="Main" style={mobile ? styles.mobileLinks : styles.desktopLinks}>
+      {pages.map(({ href, label }) => {
+        const active = pathname === href;
+        const contact = href === '/contact';
+        return (
+          <Link key={href} href={href} asChild onPress={closeMenu}>
+            <Pressable
+              aria-current={active ? 'page' : undefined}
+              onFocus={() => setFocused(href)}
+              onBlur={() => setFocused(undefined)}
+              onHoverIn={() => setHovered(href)}
+              onHoverOut={() => setHovered(undefined)}
+              style={StyleSheet.flatten([
+                styles.link, mobile && styles.mobileLink, contact && styles.contactLink,
+                hovered === href && styles.hovered, focused === href && styles.focused,
+              ])}
+            >
+              <Text style={[styles.linkText, (active || contact) && styles.accent]}>{label}</Text>
+              {contact && <Feather aria-hidden name="arrow-right" size={15} color={colors.teal} />}
+              {active && <View style={mobile ? styles.activeMarkerMobile : styles.activeMarker} />}
+            </Pressable>
+          </Link>
+        );
+      })}
+    </View>
+  );
+}
 
 export default function Navbar() {
-    const [menuOpen, setMenuOpen] = useState(false);
+  const { width } = useWindowDimensions();
+  const mobile = width < 720;
+  const pathname = usePathname();
+  const trigger = useRef<View>(null);
+  const [open, setOpen] = useState(false);
+  const [brandFocused, setBrandFocused] = useState(false);
 
-    const [aboutOpen, setAboutOpen] = useState(false);
-    const [contactOpen, setContactOpen] = useState(false);
-    const [peopleOpen, setPeopleOpen] = useState(false);
-    const [projectsOpen, setProjectsOpen] = useState(false);
+  useEffect(() => { setOpen(false); }, [mobile, pathname]);
 
-    useEffect(() => {
-        if (!menuOpen) {
-            setAboutOpen(false);
-            setContactOpen(false);
-            setPeopleOpen(false);
-            setProjectsOpen(false);
-        }
-    }, [menuOpen]);
+  useEffect(() => {
+    if (!open || Platform.OS !== 'web') return;
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', dismiss);
+    return () => document.removeEventListener('keydown', dismiss);
+  }, [open]);
 
-    return(
-        <>
-            <View style={styles.container}>
-                <View style={styles.logoBox}>
-                    <Text style={styles.logo}>LOGO</Text>
-                </View>
-                <HamburgerButton 
-                    onPress={() => setMenuOpen(!menuOpen)}
-                />
+  const closeMenu = () => setOpen(false);
+
+  return (
+    <View style={styles.header}>
+      <View style={styles.bar}>
+        <Link href="/" asChild onPress={closeMenu}>
+          <Pressable
+            accessibilityLabel="North Seattle Application Development home"
+            style={StyleSheet.flatten([styles.brand, brandFocused && styles.focused])}
+            onFocus={() => setBrandFocused(true)}
+            onBlur={() => setBrandFocused(false)}
+          >
+            <View style={styles.mark}>
+              <Feather name="code" size={24} color="#A4E9D3" />
             </View>
-
-            {menuOpen && (
-                <View style={styles.dropdown}>
-                    {/* ABOUT */}
-                    <Pressable onPress={() => setAboutOpen(!aboutOpen)}>
-                        <View style={styles.dropdownCategory}>
-                            <Text style={styles.dropdownText}>About</Text>
-                            <MaterialIcons name={aboutOpen ? "keyboard-arrow-up" : "keyboard-arrow-down"} size={56} color="black" />
-                        </View>
-                    </Pressable>
-
-                    {aboutOpen && (
-                        <View style={styles.subMenu}>
-                            <Text style={styles.row}>About Us</Text>
-                            <Text style={styles.row}>Our Design Process</Text>
-                            <Text style={styles.row}>North Seattle College</Text>
-                        </View>
-                    )}
-
-                    {/* CONTACT */}
-                    <Pressable onPress={() => setContactOpen(!contactOpen)}>
-                        <View style={styles.dropdownCategory}>
-                            <Text style={styles.dropdownText}>Contact</Text>
-                            <MaterialIcons name={contactOpen ? "keyboard-arrow-up" : "keyboard-arrow-down"} size={56} color="black" />
-                        </View>
-                    </Pressable>
-
-                    {contactOpen && (
-                              <View style={styles.subMenu}>
-                                    <Text style={styles.row}>Become a Partner</Text>
-                                    <Text style={styles.row}>Request Student Info</Text>
-                                </View>
-                    )}
-
-                    {/* PEOPLE */}
-                    <Pressable onPress={() => setPeopleOpen(!peopleOpen)}>
-                        <View style={styles.dropdownCategory}>
-                            <Text style={styles.dropdownText}>People</Text>
-                            <MaterialIcons name={peopleOpen ? "keyboard-arrow-up" : "keyboard-arrow-down"} size={56} color="black" />
-                        </View>
-                    </Pressable>
-
-                    {peopleOpen && (
-                              <View style={styles.subMenu}>
-                                    <Text style={styles.row}>Faculty & Staff</Text>
-                                    <Text style={styles.row}>Students</Text>
-                                    <Text style={styles.row}>Alumni</Text>
-                                </View>
-                    )}
-
-                    {/* PROJECTS */}
-                    <Pressable onPress={() => setProjectsOpen(!projectsOpen)}>
-                        <View style={styles.dropdownCategory}>
-                            <Text style={styles.dropdownText}>Projects</Text>
-                            <MaterialIcons name={projectsOpen ? "keyboard-arrow-up" : "keyboard-arrow-down"} size={56} color="black" />
-                        </View>
-                    </Pressable>
-
-                    {projectsOpen && (
-                              <View style={styles.subMenu}>
-                                    <Text style={styles.row}>Current Projects</Text>
-                                    <Text style={styles.row}>Our Portfolio</Text>
-                                </View>
-                    )}
-
-                    {/*DONATE-not hooked up*/}
-                    <View style={styles.dropdownCategory}>
-                        <Text style={styles.dropdownText}>Donate</Text>
-                        <MaterialIcons name={"keyboard-arrow-down"} size={56} color="black" />
-                    </View>
-                </View>
-            )}
-        </>
-    );
-};
+            <View>
+              <Text style={styles.college}>North Seattle</Text>
+              <Text style={styles.program}>Application Development</Text>
+            </View>
+          </Pressable>
+        </Link>
+        {mobile ? (
+          <HamburgerButton buttonRef={trigger} expanded={open} onPress={() => setOpen(value => !value)} />
+        ) : (
+          <PageLinks closeMenu={closeMenu} />
+        )}
+      </View>
+      {mobile && open && <PageLinks mobile closeMenu={closeMenu} />}
+    </View>
+  );
+}
 
 const styles = StyleSheet.create({
-    container: {
-        height: 80,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        backgroundColor: '#fff',
-        margin: 8,
-        paddingLeft: 12
-    },
-    logoBox: {
-        backgroundColor: "#525252",
-        width: 65,
-        height: 65,
-        justifyContent: "center"
-    },
-    logo: {
-        color:"#fff",
-        fontSize: 20,
-        alignSelf: "center"
-    },
-    dropdown: {
-        backgroundColor: "#383838",
-        borderBottomWidth: 1,
-        borderTopColor: "#B3B3B3",
-        borderTopWidth: 10,
-    },
-    dropdownText: {
-        fontSize: 48,
-        fontWeight: "500",
-        color: "#DDD",
-        // fontFamily: 'Roboto'
-    },
-    dropdownCategory: {
-        display: "flex",
-        flexDirection: "row",
-        alignItems: "flex-end",
-        justifyContent: "flex-end",
-        gap: 4,
-        paddingHorizontal: 20
-    },
-    subMenu: {
-        backgroundColor: "#B3B3B3",
-        alignItems: "flex-end",
-        fontSize: 48,
-        paddingBottom: 15
-    },
-    row: {
-        fontSize: 36,
-        paddingRight: 20,
-        paddingBottom: 5,
-        // fontFamily: 'Roboto'
-    }
+  header: { backgroundColor: colors.white, borderBottomWidth: 1, borderColor: colors.line },
+  bar: {
+    width: '100%', maxWidth: layout.width, alignSelf: 'center', minHeight: 75,
+    paddingHorizontal: layout.gutter, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
+  },
+  brand: { flexDirection: 'row', gap: 10, minHeight: 44, alignItems: 'center', borderRadius: 5 },
+  mark: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center', borderRadius: 9, backgroundColor: colors.ink },
+  college: { fontFamily: 'Inter', fontSize: 20, lineHeight: 23, fontWeight: '700', letterSpacing: -0.7, color: colors.ink },
+  program: { fontFamily: 'Inter', fontSize: 12, lineHeight: 16, fontWeight: '500', color: colors.muted },
+  desktopLinks: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  mobileLinks: { paddingHorizontal: layout.gutter, paddingBottom: 12, gap: 3 },
+  link: { minHeight: 44, paddingHorizontal: 13, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, borderRadius: 4 },
+  linkText: { fontFamily: 'Inter', fontWeight: '600', fontSize: 15, color: colors.ink },
+  mobileLink: { alignSelf: 'stretch', justifyContent: 'flex-start' },
+  contactLink: { borderWidth: 1, borderColor: colors.line, borderRadius: 6 },
+  accent: { color: colors.teal },
+  hovered: { backgroundColor: colors.paper },
+  focused: { outlineColor: colors.teal, outlineWidth: 2, outlineStyle: 'solid', outlineOffset: 2 },
+  activeMarker: { position: 'absolute', bottom: 1, left: 13, right: 13, height: 2, backgroundColor: colors.teal },
+  activeMarkerMobile: { position: 'absolute', left: 1, top: 12, bottom: 12, width: 2, backgroundColor: colors.teal },
 });
