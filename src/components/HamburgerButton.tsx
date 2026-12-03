@@ -33,12 +33,12 @@ const styles = StyleSheet.create({
   button: {
     width: 44,
     height: 44,
-    borderRadius: 8,
+    borderRadius: 3,
     borderWidth: 1,
     borderColor: colors.line,
     alignItems: 'center',
     justifyContent: 'center',
   },
   pressed: { backgroundColor: colors.paper },
-  focused: { outlineColor: colors.teal, outlineWidth: 2, outlineStyle: 'solid', outlineOffset: 2 },
+  focused: { outlineColor: colors.blue, outlineWidth: 2, outlineStyle: 'solid', outlineOffset: 2 },
 });

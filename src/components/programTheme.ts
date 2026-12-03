@@ -1,12 +1,13 @@
 export const colors = {
-  ink: '#102C40',
-  teal: '#006D70',
+  ink: '#112C47',
+  blue: '#0C489B',
+  green: '#95CA59',
   white: '#FFFFFF',
-  paper: '#F8F8F3',
-  line: '#CFDCD9',
-  muted: '#475E69',
-  tint: '#E6F4EF',
+  paper: '#F3F6F7',
+  line: '#CED8DE',
+  muted: '#42566A',
+  tint: '#EAF1F9',
 };
 
-export const layout = { width: 1200, gutter: 22, radius: 12, controlHeight: 44 };
+export const layout = { width: 1200, gutter: 22, radius: 4, controlHeight: 44 };
 export const type = { family: 'Inter', body: 16, bodyLine: 25 };

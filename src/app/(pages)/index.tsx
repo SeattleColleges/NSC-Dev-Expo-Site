@@ -1,39 +1,17 @@
-import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { Feather } from '@expo/vector-icons';
-import { Link } from 'expo-router';
-import Hero from '../../components/Hero';
+import Feather from '@expo/vector-icons/Feather';
+import { Image, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import content from '../../../assets/nsc/site-content.json';
+import { Action, Body, Section, Title } from '../../components/Academic';
 import Footer from '../../components/Footer';
-import { colors, layout, type } from '../../components/programTheme';
+import Hero from '../../components/Hero';
+import { colors, layout } from '../../components/programTheme';
 
-const pathways = [
-  { href: '/about', title: 'The program', icon: 'layers',
-    description: 'Get an introduction to studying application development at North Seattle College.' },
-  { href: '/student', title: 'Our students', icon: 'users',
-    description: 'Meet the people learning to design and build applications at North Seattle.' },
-  { href: '/contact', title: 'Get in touch', icon: 'message-circle',
-    description: 'Have a question about the program? Connect with North Seattle College.' },
+const { about, home, student } = content;
+const subjects = [
+  ['monitor', 'Web development'], ['smartphone', 'Mobile development'],
+  ['cloud', 'Cloud computing'], ['bar-chart-2', 'Data science'],
 ] as const;
-
-function Pathway({ item, wide }: { item: typeof pathways[number]; wide: boolean }) {
-  const [focused, setFocused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  return (
-    <Link href={item.href} asChild>
-      <Pressable accessibilityRole="link" accessibilityLabel={item.title}
-        onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
-        onHoverIn={() => setHovered(true)} onHoverOut={() => setHovered(false)}
-        style={StyleSheet.flatten([styles.card, wide && styles.wideCard, (focused || hovered) && styles.activeCard])}>
-        <View style={styles.cardTop}>
-          <View style={styles.icon}><Feather name={item.icon} size={23} color={colors.teal} /></View>
-          <Feather name="arrow-up-right" size={19} color={colors.teal} />
-        </View>
-        <Text style={styles.cardTitle}>{item.title}</Text>
-        <Text style={styles.cardBody}>{item.description}</Text>
-      </Pressable>
-    </Link>
-  );
-}
+const workshop = require('../../../assets/nsc/assets/nsc-project-workshop.png');
 
 export default function HomePage() {
   const { width } = useWindowDimensions();
@@ -41,38 +19,107 @@ export default function HomePage() {
   return (
     <ScrollView style={styles.page}>
       <Hero />
-      <View style={[styles.section, { paddingVertical: wide ? 58 : 36 }]}>
-        <View style={[styles.intro, wide && styles.row]}>
-          <Text role="heading" aria-level={2} style={[styles.heading, wide && styles.wideHeading]}>
-            Inside the program
-          </Text>
-          <Text style={[styles.summary, wide && { maxWidth: '49%' }]}>
-            North Seattle’s Bachelor of Applied Science in Application Development combines coursework with hands-on learning in the practicum.
-          </Text>
-        </View>
-        <View style={[styles.cards, wide && styles.row]}>
-          {pathways.map(item => <Pathway key={item.href} item={item} wide={wide} />)}
+
+      <View style={styles.strip}>
+        <View style={[styles.stripContent, wide && styles.row]}>
+          <Text style={styles.stripHeading}>Areas of study</Text>
+          <View style={[styles.subjects, wide && styles.subjectsWide]}>
+            {subjects.map(([icon, subject]) => (
+              <View key={subject} style={[styles.subject, !wide && styles.subjectMobile]}>
+                <Feather name={icon} size={19} color="#0C489B" aria-hidden />
+                <Text style={styles.subjectName}>{subject}</Text>
+              </View>
+            ))}
+          </View>
         </View>
       </View>
+
+      <Section>
+        <View style={[styles.columns, wide && styles.row]}>
+          <View style={[styles.introTitle, wide && styles.column]}>
+            <Text style={styles.kicker}>Program overview</Text>
+            <Title>{about.overview.heading}</Title>
+          </View>
+          <View style={[styles.description, wide && styles.column]}>
+            <Body>{about.overview.description}</Body>
+            <Action href="/about" label="See what you’ll study" variant="text" />
+          </View>
+        </View>
+      </Section>
+
+      <Section tone="light">
+        <View style={[styles.feature, wide && styles.row]}>
+          <View style={[styles.workshop, wide && styles.workshopWide]}>
+            <Image source={workshop} style={styles.picture} resizeMode="cover" accessible
+              accessibilityLabel="Illustrative scene of a team reviewing a mobile interface and paper wireframes." />
+          </View>
+          <View style={[styles.featureCopy, wide && styles.column]}>
+            <Text style={styles.kicker}>The practicum</Text>
+            <Title>{home.highlights[0].heading}</Title>
+            <Body>Work with classmates and a client organization to turn a project brief into working software. Teams document requirements, use version control, and integrate changes in small stages.</Body>
+            <Action href={content.sources.find(source => source.id === 'practicums')!.url}
+              label="Explore the practicum" variant="text" />
+          </View>
+        </View>
+      </Section>
+
+      <Section>
+        <View style={styles.showcaseHeading}>
+          <Text style={styles.kicker}>Capstone projects</Text>
+          <Title>Student work in practice</Title>
+          <Body>{about.showcase.introduction}</Body>
+        </View>
+        <View style={[styles.projects, wide && styles.row]}>
+          {about.showcase.items.map(project => (
+            <View key={project.title} style={[styles.project, wide && styles.column]}>
+              <Title level={3}>{project.title}</Title>
+              <Body>{project.description}</Body>
+              <Action href={project.href} label={`View ${project.title} in the showcase`} variant="text" />
+            </View>
+          ))}
+        </View>
+      </Section>
+
+      <Section tone="blue">
+        <View style={[styles.columns, wide && styles.row]}>
+          <View style={[styles.description, wide && styles.column]}>
+            <Title light>{student.hero.heading}</Title>
+            <Body light>Explore advising, tutoring, accessibility services, and career support at North. For questions about the BAS or applying, start with the program contact guide.</Body>
+          </View>
+          <View style={styles.nextLinks}>
+            <Action label="Find student resources" href="/student" variant="light" />
+            <Action label="Contact the program" href="/contact" variant="light" />
+          </View>
+        </View>
+      </Section>
       <Footer />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: colors.white },
-  section: { width: '100%', maxWidth: layout.width, alignSelf: 'center', paddingHorizontal: layout.gutter },
-  intro: { gap: 12, justifyContent: 'space-between', marginBottom: 26 },
-  row: { flexDirection: 'row' },
-  heading: { fontFamily: type.family, fontWeight: '700', fontSize: 31, lineHeight: 38, letterSpacing: -1.3, color: colors.ink },
-  wideHeading: { flex: 1, fontSize: 38, lineHeight: 45 },
-  summary: { flexShrink: 1, fontFamily: type.family, fontSize: type.body, lineHeight: type.bodyLine, color: colors.muted },
-  cards: { gap: 16 },
-  wideCard: { flex: 1, minWidth: 0 },
-  card: { padding: 22, borderWidth: 1, borderColor: colors.line, borderRadius: layout.radius, backgroundColor: colors.white },
-  activeCard: { borderColor: colors.teal, backgroundColor: colors.tint },
-  cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 },
-  icon: { width: 44, height: 44, borderRadius: 10, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.tint },
-  cardTitle: { fontFamily: type.family, fontWeight: '700', color: colors.ink, fontSize: 21, letterSpacing: -0.6 },
-  cardBody: { fontFamily: type.family, fontSize: type.body, lineHeight: 24, color: colors.muted, marginTop: 6 },
+  page: { flex: 1, backgroundColor: '#FFFFFF' },
+  row: { flexDirection: 'row', alignItems: 'center' },
+  strip: { backgroundColor: '#F4F7F9', borderBottomWidth: 1, borderBottomColor: '#D6E0E7' },
+  stripContent: { width: '100%', maxWidth: layout.width, alignSelf: 'center', paddingHorizontal: layout.gutter, paddingVertical: 20, gap: 18 },
+  stripHeading: { color: '#183553', fontFamily: 'Inter', fontSize: 15, fontWeight: '700' },
+  subjects: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 13, columnGap: 8 },
+  subjectsWide: { flex: 1, justifyContent: 'space-evenly' },
+  subject: { flexDirection: 'row', alignItems: 'center', gap: 7 },
+  subjectMobile: { minWidth: '46%' },
+  subjectName: { color: '#273C50', fontFamily: 'Inter', fontSize: 14, fontWeight: '500' },
+  columns: { gap: 26, justifyContent: 'space-between' },
+  column: { flex: 1, minWidth: 0 },
+  introTitle: { gap: 10 },
+  description: { gap: 14, alignItems: 'flex-start' },
+  kicker: { color: colors.blue, fontFamily: 'Inter', fontSize: 12, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1.6 },
+  feature: { gap: 28 },
+  workshop: { width: '100%', aspectRatio: 1.65, overflow: 'hidden' },
+  workshopWide: { width: '48%', aspectRatio: 1.56 },
+  picture: { width: '100%', height: '100%' },
+  featureCopy: { gap: 13, alignItems: 'flex-start' },
+  showcaseHeading: { gap: 12, maxWidth: 750 },
+  projects: { marginTop: 28, gap: 22, alignItems: 'stretch' },
+  project: { gap: 10, borderTopWidth: 3, borderTopColor: colors.green, paddingTop: 16, alignItems: 'flex-start' },
+  nextLinks: { gap: 10, flexDirection: 'row', flexWrap: 'wrap', flexShrink: 1 },
 });

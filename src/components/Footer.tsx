@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, type Href } from "expo-router";
 import { Feather } from "@expo/vector-icons";
-import { Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { colors, layout } from "./programTheme";
 
 type FooterLinkProps = {
@@ -53,8 +53,10 @@ export default function Footer() {
       <View style={styles.container}>
         <View style={[styles.columns, desktop && styles.columnsWide]}>
           <View style={[styles.group, desktop && styles.identityWide]}>
+            <Image accessibilityLabel="North Seattle College" resizeMode="contain"
+              source={require("../../assets/nsc/identity/north-seattle-horizontal-white.png")}
+              style={styles.logo} />
             <Text style={styles.title}>Application Development</Text>
-            <Text style={styles.detail}>North Seattle College</Text>
             <View style={styles.socialLinks}>
               <FooterLink
                 label="North Seattle College on Instagram"
@@ -71,7 +73,8 @@ export default function Footer() {
 
           <View style={[styles.group, desktop && styles.columnWide]} role="navigation" accessibilityLabel="Footer navigation">
             <Text style={styles.groupTitle}>Explore</Text>
-            <FooterLink label="Program overview" href="/app-dev" />
+            <FooterLink label="Program overview" href="/about" />
+            <FooterLink label="Home" href="/" />
             <FooterLink label="Students" href="/student" />
             <FooterLink label="Contact" href="/contact" />
           </View>
@@ -92,22 +95,23 @@ export default function Footer() {
 }
 
 const styles = StyleSheet.create({
-  footer: { backgroundColor: colors.ink, width: "100%" },
+  footer: { backgroundColor: "#12355D", width: "100%", borderTopWidth: 4, borderColor: colors.green },
   container: { width: "100%", maxWidth: layout.width, alignSelf: "center", paddingHorizontal: layout.gutter },
   columns: { paddingVertical: 36, gap: 24 },
   columnsWide: { flexDirection: "row", gap: 48, paddingVertical: 48 },
   group: { alignItems: "flex-start" },
   identityWide: { flex: 1.6 },
   columnWide: { flex: 1 },
-  title: { color: colors.white, fontFamily: "Inter", fontWeight: "700", fontSize: 23, lineHeight: 30, marginBottom: 4 },
-  detail: { color: "#D0DDE0", fontFamily: "Inter", fontSize: 14, lineHeight: 23 },
+  logo: { width: 200, height: 200 * 185 / 957, marginBottom: 14 },
+  title: { color: colors.white, fontFamily: "Inter", fontWeight: "700", fontSize: 17, lineHeight: 24, marginBottom: 4 },
+  detail: { color: "#E4EAF1", fontFamily: "Inter", fontSize: 14, lineHeight: 23 },
   groupTitle: { color: colors.white, fontFamily: "Inter", fontWeight: "600", fontSize: 15, lineHeight: 22, marginBottom: 8 },
   socialLinks: { flexDirection: "row", gap: 8, marginTop: 12 },
   link: { minHeight: 36, justifyContent: "center", alignItems: "center", alignSelf: "flex-start", borderWidth: 2, borderColor: "transparent", borderRadius: 4, paddingHorizontal: 2 },
   iconLink: { minHeight: 44, width: 44, borderWidth: 1, borderColor: "#597181", borderRadius: 22 },
-  active: { backgroundColor: "#28475A" },
-  focus: { borderColor: "#84E3D4", backgroundColor: "#28475A" },
+  active: { backgroundColor: "#214979" },
+  focus: { borderColor: "#95CA59", backgroundColor: "#214979" },
   linkLabel: { color: colors.white, fontFamily: "Inter", fontSize: 14, lineHeight: 20, textDecorationLine: "underline" },
   bottom: { flexDirection: "row", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 8, borderTopWidth: 1, borderTopColor: "#395563", paddingVertical: 12 },
-  copyright: { color: "#D0DDE0", fontFamily: "Inter", fontSize: 13, lineHeight: 20 },
+  copyright: { color: "#E4EAF1", fontFamily: "Inter", fontSize: 13, lineHeight: 20 },
 });
