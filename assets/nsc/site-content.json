@@ -1,0 +1,339 @@
+{
+  "schemaVersion": "1.0.0",
+  "verifiedOn": "2026-12-03",
+  "sources": [
+    {
+      "id": "program-overview",
+      "title": "Application Development Bachelor of Applied Science",
+      "url": "https://northseattle.edu/programs/application-development/application-development-bachelor-applied-science-bas-degree"
+    },
+    {
+      "id": "program-highlights",
+      "title": "Application Development Program Highlights",
+      "url": "https://northseattle.edu/go/ad-bas"
+    },
+    {
+      "id": "curriculum",
+      "title": "Application Development BAS Curriculum",
+      "url": "https://northseattle.edu/programs/application-development/application-development-bachelor-applied-science-bas-degree/curriculum"
+    },
+    {
+      "id": "practicums",
+      "title": "Application Development BAS Practicums",
+      "url": "https://northseattle.edu/programs/application-development/application-development-bachelor-applied-science-bas-degree/practicums"
+    },
+    {
+      "id": "internships-capstone",
+      "title": "Internships and Capstone",
+      "url": "https://northseattle.edu/programs/application-development/application-development-bachelor-applied-science-bas-degree/internships-and-capstone"
+    },
+    {
+      "id": "admissions",
+      "title": "North Seattle Admissions",
+      "url": "https://northseattle.edu/north-seattle-admissions"
+    },
+    {
+      "id": "program-advising",
+      "title": "Application Development BAS Advising",
+      "url": "https://northseattle.edu/programs/bas-application-development/advising"
+    },
+    {
+      "id": "academic-advising",
+      "title": "Academic Advising",
+      "url": "https://northseattle.edu/advising"
+    },
+    {
+      "id": "student-resources",
+      "title": "North Seattle College Student Resources",
+      "url": "https://northseattle.edu/students"
+    },
+    {
+      "id": "tutoring",
+      "title": "Student Learning Center Tutoring",
+      "url": "https://northseattle.edu/tutoring"
+    },
+    {
+      "id": "career-services",
+      "title": "Career Services",
+      "url": "https://northseattle.edu/career-services"
+    },
+    {
+      "id": "disability-services",
+      "title": "Disability Services",
+      "url": "https://northseattle.edu/disability-services"
+    },
+    {
+      "id": "library",
+      "title": "North Seattle College Library",
+      "url": "https://libguides.northseattle.edu/welcome"
+    },
+    {
+      "id": "starfish",
+      "title": "Seattle Colleges Starfish",
+      "url": "https://www.seattlecolleges.edu/starfish"
+    }
+  ],
+  "navigation": [
+    {
+      "label": "Home",
+      "path": "/"
+    },
+    {
+      "label": "About",
+      "path": "/about"
+    },
+    {
+      "label": "Students",
+      "path": "/student"
+    },
+    {
+      "label": "Contact",
+      "path": "/contact"
+    }
+  ],
+  "home": {
+    "hero": {
+      "eyebrow": "Bachelor of Applied Science",
+      "heading": "Application Development",
+      "introduction": "Build your software development skills through applied coursework and collaborative projects at North Seattle College. Explore the program, discover how classroom learning connects with practical experience, and plan your next step.",
+      "sourceIds": [
+        "program-overview"
+      ]
+    },
+    "ctas": [
+      {
+        "label": "Explore the program",
+        "href": "/about"
+      },
+      {
+        "label": "View admissions steps",
+        "href": "https://northseattle.edu/north-seattle-admissions",
+        "sourceIds": [
+          "admissions"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "heading": "Build with purpose",
+        "description": "Practicum teams work with client organizations, turning classroom concepts into applications and services that address practical project needs.",
+        "sourceIds": [
+          "practicums"
+        ]
+      },
+      {
+        "heading": "Prepare for what comes next",
+        "description": "Hands-on learning, career guidance, and professional development opportunities connect your studies with the next stage of your development journey.",
+        "sourceIds": [
+          "program-highlights"
+        ]
+      }
+    ]
+  },
+  "about": {
+    "overview": {
+      "heading": "An applied approach to software development",
+      "description": "The Application Development BAS prepares students for software development and software quality roles. Its academic pathway combines technical study with practical work, helping students develop applications and experience collaborative development.",
+      "sourceIds": [
+        "program-overview"
+      ]
+    },
+    "areas": [
+      {
+        "title": "Web application development",
+        "description": "Study web application development and apply your learning in a collaborative web project.",
+        "sourceIds": [
+          "curriculum"
+        ]
+      },
+      {
+        "title": "Mobile application development",
+        "description": "Explore mobile development through coursework and a practicum that includes building a native mobile application.",
+        "sourceIds": [
+          "curriculum"
+        ]
+      },
+      {
+        "title": "Cloud computing",
+        "description": "Connect cloud computing concepts with practical development, including a project involving a cloud-hosted service.",
+        "sourceIds": [
+          "curriculum"
+        ]
+      },
+      {
+        "title": "Data science",
+        "description": "Explore the program's data science focus and apply classroom experience through a data-focused practicum project.",
+        "sourceIds": [
+          "curriculum",
+          "practicums"
+        ]
+      }
+    ],
+    "practicum": {
+      "heading": "Learn through collaborative project work",
+      "description": "Practicums introduce the working practices behind shared software projects. Students use version control, document requirements, develop in iterative stages, and integrate their contributions into a larger application while following small-team Agile practices.",
+      "sourceIds": [
+        "practicums"
+      ]
+    },
+    "internshipCapstone": {
+      "heading": "Bring your learning together",
+      "description": "Students complete an internship or a capstone experience. Capstones can be individually or collaboratively directed, providing an opportunity to demonstrate skills developed throughout the program.",
+      "href": "https://northseattle.edu/programs/application-development/application-development-bachelor-applied-science-bas-degree/internships-and-capstone",
+      "linkLabel": "Explore the options",
+      "sourceIds": [
+        "internships-capstone"
+      ]
+    },
+    "showcase": {
+      "heading": "From the official capstone showcase",
+      "introduction": "These examples are featured by North Seattle College in its published Application Development BAS capstone showcase.",
+      "sourceIds": [
+        "internships-capstone"
+      ],
+      "items": [
+        {
+          "title": "Belinda's Closet",
+          "description": "A web application supporting clothing donations, student profiles, and inventory management at North Seattle College.",
+          "href": "https://northseattle.edu/programs/application-development/application-development-bachelor-applied-science-bas-degree/internships-and-capstone",
+          "linkLabel": "View official showcase",
+          "sourceIds": [
+            "internships-capstone"
+          ]
+        },
+        {
+          "title": "North Seattle College Events",
+          "description": "An event application where administrators and creators publish events, while users register and keep track of events.",
+          "href": "https://northseattle.edu/programs/application-development/application-development-bachelor-applied-science-bas-degree/internships-and-capstone",
+          "linkLabel": "View official showcase",
+          "sourceIds": [
+            "internships-capstone"
+          ]
+        },
+        {
+          "title": "Geek Girl Con",
+          "description": "A mobile application that brings together convention schedules, maps, and information, including access to information offline.",
+          "href": "https://northseattle.edu/programs/application-development/application-development-bachelor-applied-science-bas-degree/internships-and-capstone",
+          "linkLabel": "View official showcase",
+          "sourceIds": [
+            "internships-capstone"
+          ]
+        }
+      ]
+    }
+  },
+  "student": {
+    "hero": {
+      "heading": "Support for your next step",
+      "introduction": "Find official college resources for planning your education, strengthening your academic skills, exploring careers, and accessing services throughout your time at North.",
+      "sourceIds": [
+        "student-resources"
+      ]
+    },
+    "resources": [
+      {
+        "title": "Academic advising",
+        "description": "Get help understanding program requirements, choosing courses, monitoring your progress, and creating an education plan that reflects your goals.",
+        "href": "https://northseattle.edu/advising",
+        "linkLabel": "Plan your courses",
+        "sourceIds": [
+          "academic-advising"
+        ]
+      },
+      {
+        "title": "Tutoring and learning support",
+        "description": "The Student Learning Center offers free tutoring, including computing, mathematics, and writing support, with in-person and online options.",
+        "href": "https://northseattle.edu/tutoring",
+        "linkLabel": "Find tutoring",
+        "sourceIds": [
+          "tutoring"
+        ]
+      },
+      {
+        "title": "Career services",
+        "description": "Explore career interests and find support for resumes, cover letters, interview preparation, and your job search.",
+        "href": "https://northseattle.edu/career-services",
+        "linkLabel": "Explore career support",
+        "sourceIds": [
+          "career-services"
+        ]
+      },
+      {
+        "title": "Accessibility and accommodations",
+        "description": "Connect with Disability Services to discuss academic accommodations and support for accessing learning opportunities and campus life.",
+        "href": "https://northseattle.edu/disability-services",
+        "linkLabel": "Explore accessibility support",
+        "sourceIds": [
+          "disability-services"
+        ]
+      },
+      {
+        "title": "Library",
+        "description": "Visit North's official library website to explore its current resources and find library information.",
+        "href": "https://libguides.northseattle.edu/welcome",
+        "linkLabel": "Visit the library",
+        "sourceIds": [
+          "library"
+        ]
+      },
+      {
+        "title": "Starfish",
+        "description": "Connect with advisors, instructors, and student services, and explore education planning through Starfish Degree Planner.",
+        "href": "https://www.seattlecolleges.edu/starfish",
+        "linkLabel": "Open Starfish information",
+        "sourceIds": [
+          "starfish"
+        ]
+      }
+    ],
+    "directory": {
+      "heading": "More student resources",
+      "description": "Find official links to Canvas, ctcLink, registration, financial aid, technology support, and campus services in the college's student directory.",
+      "href": "https://northseattle.edu/students",
+      "linkLabel": "View the student directory",
+      "sourceIds": [
+        "student-resources"
+      ]
+    }
+  },
+  "contact": {
+    "hero": {
+      "heading": "Connect with North Seattle College",
+      "introduction": "Use the college's official pages to explore the BAS, ask program questions, and find application guidance. Choose the resource that matches your next step.",
+      "sourceIds": [
+        "program-overview",
+        "program-advising",
+        "admissions"
+      ]
+    },
+    "links": [
+      {
+        "title": "Program information",
+        "description": "Read the official BAS overview to learn about the academic pathway and the program's applied approach to development.",
+        "href": "https://northseattle.edu/programs/application-development/application-development-bachelor-applied-science-bas-degree",
+        "linkLabel": "Explore the BAS",
+        "sourceIds": [
+          "program-overview"
+        ]
+      },
+      {
+        "title": "Program advising",
+        "description": "Use the program's advising page for guidance about Application Development BAS studies and internship-related questions.",
+        "href": "https://northseattle.edu/programs/bas-application-development/advising",
+        "linkLabel": "Find program guidance",
+        "sourceIds": [
+          "program-advising"
+        ]
+      },
+      {
+        "title": "Admissions",
+        "description": "Review the application instructions for your student status and check the additional application steps for BAS programs.",
+        "href": "https://northseattle.edu/north-seattle-admissions",
+        "linkLabel": "Review admissions steps",
+        "sourceIds": [
+          "admissions"
+        ]
+      }
+    ]
+  }
+}

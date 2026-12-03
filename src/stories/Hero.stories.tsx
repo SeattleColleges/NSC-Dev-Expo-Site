@@ -4,12 +4,7 @@ import Hero from "../components/Hero";
 const meta = {
   title: "Components/Hero",
   component: Hero,
-  args: {
-    title: "North Seattle Application Development",
-    subtitle: "Developing IT students of the future",
-    buttonLabel: "Join Us",
-    pageName: "home",
-  },
+  args: {},
 } satisfies Meta<typeof Hero>;
 
 export default meta;

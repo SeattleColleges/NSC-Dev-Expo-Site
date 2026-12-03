@@ -30,5 +30,9 @@ export default function RootLayout() {
     return null;
   }
 
-  return <Stack />;
+  return (
+    <Stack>
+      <Stack.Screen name="(pages)" options={{ headerShown: false }} />
+    </Stack>
+  );
 }

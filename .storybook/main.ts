@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url';
+import { mergeConfig } from 'vite';
 import type { StorybookConfig } from '@storybook/react-native-web-vite';
 
 const config: StorybookConfig = {
@@ -12,6 +14,11 @@ const config: StorybookConfig = {
     "@storybook/addon-docs",
     "@storybook/addon-onboarding"
   ],
-  "framework": "@storybook/react-native-web-vite"
+  "framework": "@storybook/react-native-web-vite",
+  viteFinal: (config) => mergeConfig(config, {
+    resolve: {
+      alias: [{ find: /^expo-router$/, replacement: fileURLToPath(new URL('./router.tsx', import.meta.url)) }],
+    },
+  })
 };
 export default config;

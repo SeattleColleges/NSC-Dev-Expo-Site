@@ -1,0 +1,43 @@
+{
+  "createdOn": "2026-12-03",
+  "generationMethod": "Built-in image_gen",
+  "provenance": "Original generated editorial scenes with fictional adult learners. These are not photographs of actual North Seattle College students, facilities, cohorts, or events.",
+  "assets": [
+    {
+      "path": "assets/nsc-collaboration-hero.png",
+      "width": 1672,
+      "height": 941,
+      "sizeBytes": 2208159,
+      "sha256": "b040b01387032cf7d4569f79420f4e37b4e86efe0360c61d154b80efcdbccbc5",
+      "suggestedUse": "Homepage hero or collaborative learning feature",
+      "suggestedAlt": "Illustrative scene of adult learners reviewing a software prototype together.",
+      "kind": "generated-editorial-scene",
+      "promptFile": "IMAGE-PROMPTS.txt"
+    },
+    {
+      "path": "assets/nsc-project-workshop.png",
+      "width": 1448,
+      "height": 1086,
+      "sizeBytes": 2447348,
+      "sha256": "f82ef0d51aefd5f5a1c868287fb8b8db60297fb3405ef192f0168e561d4c1faf",
+      "suggestedUse": "Students page or practicum editorial feature",
+      "suggestedAlt": "Illustrative scene of a team reviewing a mobile interface and paper wireframes.",
+      "kind": "generated-editorial-scene",
+      "promptFile": "IMAGE-PROMPTS.txt"
+    }
+  ],
+  "institutionalReferences": [
+    {
+      "label": "Official logos and usage guidance",
+      "url": "https://northseattle.edu/marketing-communications/logos-templates"
+    },
+    {
+      "label": "Arts and Sciences campus image reference",
+      "url": "https://northseattle.edu/media/image/3041"
+    },
+    {
+      "label": "Courtyard Summer campus image reference",
+      "url": "https://northseattle.edu/media/image/3056"
+    }
+  ]
+}
